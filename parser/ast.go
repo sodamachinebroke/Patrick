@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-// AST Node interface
 type ASTNode interface {
 	String() string
 }
@@ -32,10 +31,9 @@ func (v VariableDecl) String() string {
 	return fmt.Sprintf("VarDecl(%s %s = %v)", v.Type, v.Name, v.Value)
 }
 
-// NEW: Assignment node for statements like x = 5;
 type Assignment struct {
 	Name  string
-	Op    string // "=" or "+=" etc.
+	Op    string
 	Value ASTNode
 }
 
@@ -75,7 +73,6 @@ func (i IfStatement) String() string {
 		strings.Join(thenStmts, "; "), strings.Join(elseStmts, "; "))
 }
 
-// Expression nodes
 type Literal struct {
 	Value string
 }

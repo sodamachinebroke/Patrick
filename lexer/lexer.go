@@ -22,24 +22,23 @@ func NewLexer(source string) *Lexer {
 }
 
 func (l *Lexer) Tokenize() []Token {
-	// Updated patterns with multi-character operators first
 	patterns := []struct {
 		pattern *regexp.Regexp
 		handler func(string)
 	}{
 		{regexp.MustCompile(`^//.*`), l.handleComment},
 		{regexp.MustCompile(`^"[^"]*"`), l.handleString},
-		{regexp.MustCompile(`^!=`), l.handleOperator},  // != before single !
-		{regexp.MustCompile(`^==`), l.handleOperator},  // == before single =
-		{regexp.MustCompile(`^<=`), l.handleOperator},  // <= before single <
-		{regexp.MustCompile(`^>=`), l.handleOperator},  // >= before single >
-		{regexp.MustCompile(`^\+=`), l.handleOperator}, // += before single +
-		{regexp.MustCompile(`^\-=`), l.handleOperator}, // -= before single -
-		{regexp.MustCompile(`^\*=`), l.handleOperator}, // *= before single *
-		{regexp.MustCompile(`^/=`), l.handleOperator},  // /= before single /
+		{regexp.MustCompile(`^!=`), l.handleOperator},
+		{regexp.MustCompile(`^==`), l.handleOperator},
+		{regexp.MustCompile(`^<=`), l.handleOperator},
+		{regexp.MustCompile(`^>=`), l.handleOperator},
+		{regexp.MustCompile(`^\+=`), l.handleOperator},
+		{regexp.MustCompile(`^\-=`), l.handleOperator},
+		{regexp.MustCompile(`^\*=`), l.handleOperator},
+		{regexp.MustCompile(`^/=`), l.handleOperator},
 		{regexp.MustCompile(`^\d+`), l.handleNumber},
 		{regexp.MustCompile(`^[a-zA-Z_][a-zA-Z0-9_]*`), l.handleIdentifier},
-		{regexp.MustCompile(`^[=!<>+\-*/]`), l.handleOperator}, // Single char operators
+		{regexp.MustCompile(`^[=!<>+\-*/]`), l.handleOperator},
 		{regexp.MustCompile(`^[{}();]`), l.handlePunctuation},
 		{regexp.MustCompile(`^\s+`), l.handleWhitespace},
 	}
@@ -66,7 +65,6 @@ func (l *Lexer) Tokenize() []Token {
 }
 
 func (l *Lexer) handleComment(match string) {
-	// Comments are skipped - no token created
 }
 
 func (l *Lexer) handleString(match string) {

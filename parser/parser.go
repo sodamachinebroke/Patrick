@@ -60,7 +60,6 @@ func (p *Parser) parseStatement() ASTNode {
 			panic(fmt.Sprintf("Unknown keyword: %s", p.current.Value))
 		}
 	case lexer.IDENTIFIER:
-		// This handles assignments like: _msg = "success";
 		return p.parseAssignmentStatement()
 	default:
 		panic(fmt.Sprintf("Unexpected token in statement: %s '%s' at line %d",
@@ -68,20 +67,17 @@ func (p *Parser) parseStatement() ASTNode {
 	}
 }
 
-// NEW: Handle assignment statements
 func (p *Parser) parseAssignmentStatement() ASTNode {
-	// identifier = expression;
 	name := p.current.Value
 	p.expect(lexer.IDENTIFIER, "")
 
-	// Check for assignment operators: =, +=, -=, *=, /=
 	if p.current.Type != lexer.OPERATOR {
 		panic(fmt.Sprintf("Expected assignment operator, got: %s '%s'",
 			p.current.Type, p.current.Value))
 	}
 
 	op := p.current.Value
-	p.next() // eat the operator
+	p.next()
 
 	value := p.parseExpression()
 	p.expect(lexer.PUNCTUATION, ";")
@@ -169,7 +165,6 @@ func (p *Parser) parseIfStatement() ASTNode {
 	}
 }
 
-// IMPROVED expression parser
 func (p *Parser) parseExpression() ASTNode {
 	return p.parseComparison()
 }
@@ -193,7 +188,6 @@ func (p *Parser) parseComparison() ASTNode {
 func (p *Parser) parseAdditive() ASTNode {
 	left := p.parsePrimary()
 
-	// Handle +, - operators
 	for p.current.Type == lexer.OPERATOR && (p.current.Value == "+" || p.current.Value == "-") {
 		op := p.current.Value
 		p.next()
@@ -218,7 +212,7 @@ func (p *Parser) parsePrimary() ASTNode {
 
 	case lexer.PUNCTUATION:
 		if p.current.Value == "(" {
-			p.next() // eat '('
+			p.next()
 			expr := p.parseExpression()
 			p.expect(lexer.PUNCTUATION, ")")
 			return expr
