@@ -1,0 +1,13 @@
+// simple module that increments a until 3
+int a = 0;
+int x = 0;
+string _msg = "";
+while(_msg != "success"){
+if(a == 3){
+x = 5;
+_msg = "success";
+}
+else{
+a += 1;
+}
+}
